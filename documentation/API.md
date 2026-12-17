@@ -6,12 +6,12 @@ The Express API is used for health checks and retrieving records from MongoDB. I
 
 ## Base URL
 
-Use the host port mapped to `logging-server` in `docker-compose.yml`. The examples below assume `http://localhost:3000`; change the port if your Compose file differs.
+Use the host port mapped to `logging-server` in `docker-compose.yml`. The examples below assume `http://localhost:8000`; change the port if your Compose file differs.
 
 ## `GET /health`
 
 ```powershell
-Invoke-RestMethod http://localhost:3000/health
+Invoke-RestMethod http://localhost:8000/health
 ```
 
 This checks that the API responds. It does not alone prove Kafka consumption or MongoDB writes are healthy.
@@ -19,7 +19,7 @@ This checks that the API responds. It does not alone prove Kafka consumption or 
 ## `GET /logs`
 
 ```powershell
-Invoke-RestMethod http://localhost:3000/logs
+Invoke-RestMethod http://localhost:8000/logs
 ```
 
 The implementation supports log retrieval with filters such as level, machine ID, message search, date range, and pagination. Confirm the exact query parameter names and accepted formats in `server.js`.
@@ -27,7 +27,7 @@ The implementation supports log retrieval with filters such as level, machine ID
 Example, if `level` and `limit` are supported:
 
 ```powershell
-Invoke-RestMethod "http://localhost:3000/logs?level=ERROR&limit=20"
+Invoke-RestMethod "http://localhost:8000/logs?level=ERROR&limit=20"
 ```
 
 ## Log fields
